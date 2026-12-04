@@ -83,6 +83,8 @@ The router picks specialists per category. For example, disk pressure skips the 
 | Two people approve at once | Status changes are conditional updates on the current status, so the second gets HTTP 409 |
 | Kubernetes API blip during the fix | Celery retries with exponential backoff and jitter, up to 4 times. Redelivered tasks are no-ops |
 
+Measured under load: 300 alerts with 4 competing workers, 10% duplicate deliveries and 5% injected failures gave **300/300 incidents analysed exactly once, 0 lost**. Webhook p95 was 12 ms and pipeline overhead per incident p95 was 145 ms, without LLM calls. Full method and caveats are in [docs/results.md](docs/results.md).
+
 Every row except the last has a test, and the SQS and Redis rows run against a real SQS API and a real Redis in CI. The Celery retry path is configured but not covered by a test yet.
 
 ---

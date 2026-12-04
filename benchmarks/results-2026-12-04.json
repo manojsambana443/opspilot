@@ -1,0 +1,22 @@
+{
+  "alerts": 300,
+  "workers": 4,
+  "duplicate_deliveries_injected": 30,
+  "transient_failures_injected": 15,
+  "completed": 300,
+  "lost": 0,
+  "duplicates_detected_and_dropped": 30,
+  "errors_retried": 15,
+  "incidents_with_extra_successful_analysis": 0,
+  "webhook_ms_p50": 9.0,
+  "webhook_ms_p95": 12.4,
+  "analysis_ms_p50": 27.0,
+  "analysis_ms_p95": 145.0,
+  "alert_to_proposal_s_p50": 4.78,
+  "alert_to_proposal_s_p95": 5.78,
+  "wall_seconds": 9.2,
+  "throughput_incidents_per_s": 32.5,
+  "mean_attempts": 1.05,
+  "mongo": "mongomock",
+  "llm": "rules fallback (no LLM calls)"
+}
