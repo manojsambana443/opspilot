@@ -1,0 +1,43 @@
+image:
+  repository: <account>.dkr.ecr.ap-south-1.amazonaws.com/opspilot
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# IAM role (IRSA) with sqs:SendMessage/ReceiveMessage/DeleteMessage on the two queues.
+# Created by infra/terraform, output `opspilot_irsa_role_arn`.
+irsaRoleArn: ""
+
+env:
+  OPSPILOT_ENV: prod
+  OPSPILOT_AWS_REGION: ap-south-1
+  OPSPILOT_SQS_QUEUE_NAME: opspilot-incidents
+  OPSPILOT_SQS_DLQ_NAME: opspilot-incidents-dlq
+  OPSPILOT_K8S_MODE: incluster
+  OPSPILOT_REMEDIATION_DRY_RUN: "true"
+  OPSPILOT_LLM_PROVIDERS: groq,gemini
+
+# Synced from AWS Secrets Manager by External Secrets (API key, LLM keys, Mongo/Redis URLs).
+existingSecret: opspilot-secrets
+
+api:
+  replicas: 2
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}
+
+worker:
+  resources:
+    requests: {cpu: 250m, memory: 384Mi}
+    limits: {memory: 768Mi}
+  # KEDA scales SQS consumers on queue depth
+  minReplicas: 1
+  maxReplicas: 10
+  messagesPerReplica: 5
+
+remediation:
+  replicas: 1
+  # Namespaces the remediation worker is allowed to patch deployments in
+  targetNamespaces: [payments, checkout, orders]
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {memory: 512Mi}

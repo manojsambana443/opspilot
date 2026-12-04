@@ -1,0 +1,28 @@
+# Scale SQS consumers on queue depth instead of CPU. Agents spend most of their time waiting
+# on LLM calls, so CPU is a bad scaling signal for this workload.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ .Release.Name }}-worker
+spec:
+  scaleTargetRef:
+    name: {{ .Release.Name }}-worker
+  minReplicaCount: {{ .Values.worker.minReplicas }}
+  maxReplicaCount: {{ .Values.worker.maxReplicas }}
+  cooldownPeriod: 120
+  triggers:
+    - type: aws-sqs-queue
+      authenticationRef:
+        name: {{ .Release.Name }}-keda-aws
+      metadata:
+        queueURL: {{ .Values.env.OPSPILOT_SQS_QUEUE_NAME }}
+        queueLength: {{ .Values.worker.messagesPerReplica | quote }}
+        awsRegion: {{ .Values.env.OPSPILOT_AWS_REGION }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: {{ .Release.Name }}-keda-aws
+spec:
+  podIdentity:
+    provider: aws
