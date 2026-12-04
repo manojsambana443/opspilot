@@ -1,0 +1,9 @@
+.git
+.venv
+tests
+evals
+infra
+deploy
+docs
+**/__pycache__
+.env
