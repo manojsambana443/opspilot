@@ -49,4 +49,4 @@ The rules baseline was written alongside this incident set, so a perfect score i
 
 ## Test suite
 
-36 unit tests and 2 integration tests against a real SQS API and Redis. All pass in CI on every push.
+35 unit tests and 2 integration tests against a real SQS API and Redis. All pass in CI on every push.
