@@ -72,3 +72,18 @@ def test_cannot_approve_before_analysis(client, crashloop_payload):
 
 def test_unknown_incident_404(client):
     assert client.get("/v1/incidents/inc_missing").status_code == 404
+
+
+def test_second_approval_gets_conflict(client, store, crashloop_payload, monkeypatch):
+    from opspilot.models import RemediationProposal
+    from opspilot.worker import celery_app
+
+    monkeypatch.setattr(celery_app.execute_remediation, "delay", lambda *a: type("T", (), {"id": "t1"})())
+    inc_id = client.post("/v1/alerts/alertmanager", json=crashloop_payload).json()["incidents"][0]["incident_id"]
+    store.transition(inc_id, IncidentStatus.ANALYZING)
+    store.transition(inc_id, IncidentStatus.AWAITING_APPROVAL,
+                     proposal=RemediationProposal(action="restart_deployment", rationale="r").model_dump())
+    hdr = {"X-API-Key": "test-key"}
+    first = client.post(f"/v1/incidents/{inc_id}/approve", json={"approver": "a"}, headers=hdr)
+    second = client.post(f"/v1/incidents/{inc_id}/approve", json={"approver": "b"}, headers=hdr)
+    assert first.status_code == 200 and second.status_code == 409
