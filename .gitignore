@@ -8,3 +8,4 @@ eval-results.json
 infra/terraform/.terraform/
 infra/terraform/*.tfstate*
 infra/terraform/.terraform.lock.hcl
+dump.rdb
