@@ -1,0 +1,25 @@
+{
+  "pod_status": {
+    "pod": "payments-api-7d9f8c6b5-x2kqp",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "payments-api",
+        "ready": false,
+        "restarts": 14,
+        "waiting_reason": "CrashLoopBackOff",
+        "last_terminated_reason": "Error"
+      }
+    ]
+  },
+  "events": [
+    "Warning BackOff: Back-off restarting failed container payments-api",
+    "Normal Pulled: Successfully pulled image payments-api:2.14.0",
+    "Normal ScalingReplicaSet: Scaled up replica set payments-api-7d9f8c6b5 to 3"
+  ],
+  "logs": [
+    "2026-12-03T10:02:11Z INFO starting payments-api v2.14.0",
+    "2026-12-03T10:02:12Z ERROR failed to load config: missing env PAYMENT_GATEWAY_URL",
+    "2026-12-03T10:02:12Z FATAL exiting with code 1"
+  ]
+}

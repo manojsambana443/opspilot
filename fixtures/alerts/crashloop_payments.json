@@ -1,0 +1,23 @@
+{
+  "version": "4",
+  "status": "firing",
+  "receiver": "opspilot",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "KubePodCrashLooping",
+        "severity": "critical",
+        "namespace": "payments",
+        "service": "payments-api",
+        "pod": "payments-api-7d9f8c6b5-x2kqp"
+      },
+      "annotations": {
+        "summary": "payments-api is crash looping",
+        "description": "Pod payments-api-7d9f8c6b5-x2kqp restarted 14 times in 10 minutes"
+      },
+      "startsAt": "2026-12-03T10:05:00Z",
+      "fingerprint": "a1b2c3d4e5f60718"
+    }
+  ]
+}

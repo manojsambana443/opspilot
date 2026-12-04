@@ -1,0 +1,15 @@
+{
+  "pod_status": {
+    "pod": "unknown-0",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "app",
+        "ready": true,
+        "restarts": 0
+      }
+    ]
+  },
+  "events": [],
+  "logs": []
+}

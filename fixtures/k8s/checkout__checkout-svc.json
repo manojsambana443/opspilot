@@ -1,0 +1,21 @@
+{
+  "pod_status": {
+    "pod": "checkout-svc-5c7b9d-abcde",
+    "phase": "Running",
+    "containers": [
+      {
+        "name": "checkout",
+        "ready": true,
+        "restarts": 6,
+        "last_terminated_reason": "OOMKilled"
+      }
+    ]
+  },
+  "events": [
+    "Warning OOMKilling: Memory cgroup out of memory: Killed process 1 (java)"
+  ],
+  "logs": [
+    "java.lang.OutOfMemoryError: Java heap space",
+    "at com.shop.checkout.CartService.load(CartService.java:88)"
+  ]
+}
